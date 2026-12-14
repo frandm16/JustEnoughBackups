@@ -11,11 +11,14 @@ import com.frandm.justenoughbackups.config.BackupConfig;
 import com.frandm.justenoughbackups.scheduler.BackupScheduler;
 import com.frandm.justenoughbackups.scheduler.NextBackupStatus;
 import com.frandm.justenoughbackups.text.ServerTranslations;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 
@@ -34,42 +37,38 @@ public final class BackupCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("jeb")
-                        .requires(BackupCommand::hasConfiguredPermission)
+                        .requires(PermissionPredicates.custom(BackupPermissions::hasConfiguredPermission, false))
                         .then(Commands.literal("now")
                                 .executes(context -> create(context.getSource(), BackupConfig.get().backupMode, ""))
-                                .then(Commands.argument("name", StringArgumentType.greedyString())
-                                        .executes(context -> create(context.getSource(), BackupConfig.get().backupMode, StringArgumentType.getString(context, "name")))))
+                                .then(Commands.argument("name", StringArgument.greedyString())
+                                        .executes(context -> create(context.getSource(), BackupConfig.get().backupMode, StringArgument.getString(context, "name")))))
                         .then(Commands.literal("create")
                                 .then(Commands.literal("full")
                                         .executes(context -> create(context.getSource(), BackupType.FULL, ""))
-                                        .then(Commands.argument("name", StringArgumentType.greedyString())
-                                                .executes(context -> create(context.getSource(), BackupType.FULL, StringArgumentType.getString(context, "name")))))
+                                        .then(Commands.argument("name", StringArgument.greedyString())
+                                                .executes(context -> create(context.getSource(), BackupType.FULL, StringArgument.getString(context, "name")))))
                                 .then(Commands.literal("partial")
                                         .executes(context -> create(context.getSource(), BackupType.PARTIAL, ""))
-                                        .then(Commands.argument("name", StringArgumentType.greedyString())
-                                                .executes(context -> create(context.getSource(), BackupType.PARTIAL, StringArgumentType.getString(context, "name")))))
+                                        .then(Commands.argument("name", StringArgument.greedyString())
+                                                .executes(context -> create(context.getSource(), BackupType.PARTIAL, StringArgument.getString(context, "name")))))
                                 .then(Commands.literal("differential")
                                         .executes(context -> create(context.getSource(), BackupType.DIFFERENTIAL, ""))
-                                        .then(Commands.argument("name", StringArgumentType.greedyString())
-                                                .executes(context -> create(context.getSource(), BackupType.DIFFERENTIAL, StringArgumentType.getString(context, "name"))))))
+                                        .then(Commands.argument("name", StringArgument.greedyString())
+                                                .executes(context -> create(context.getSource(), BackupType.DIFFERENTIAL, StringArgument.getString(context, "name"))))))
                         .then(Commands.literal("list")
                                 .executes(context -> list(context.getSource())))
                         .then(Commands.literal("next")
                                 .executes(context -> next(context.getSource())))
                         .then(Commands.literal("restore")
-                                .then(Commands.argument("backup", StringArgumentType.greedyString())
-                                        .suggests((context, builder) -> suggestBackupNames(context.getSource(), builder))
+                                .then(Commands.argument("backup", StringArgument.greedyString())
+                                        .suggests(SuggestionProviders.serverOnly((server, context, builder) -> suggestBackupNames(server, builder)))
                                         .executes(context -> restore(
                                                 context.getSource(),
-                                                StringArgumentType.getString(context, "backup")
+                                                StringArgument.getString(context, "backup")
                                         ))))
                         .then(Commands.literal("config")
                                 .then(Commands.literal("reload")
                                         .executes(context -> reloadConfig(context.getSource()))))));
-    }
-
-    private static boolean hasConfiguredPermission(CommandSourceStack source) {
-        return BackupPermissions.hasConfiguredPermission(source);
     }
 
     private static int create(CommandSourceStack source, BackupType type, String requestedName) {
@@ -208,14 +207,13 @@ public final class BackupCommand {
     }
 
     private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestBackupNames(
-            CommandSourceStack source,
+            MinecraftServer server,
             com.mojang.brigadier.suggestion.SuggestionsBuilder builder
     ) {
         long now = System.nanoTime();
         if (now - cachedSuggestionsAtNanos < 5_000_000_000L && !cachedSuggestions.isEmpty()) {
             return SuggestionContext.suggest(cachedSuggestions, builder);
         }
-        net.minecraft.server.MinecraftServer server = source.getServer();
         return java.util.concurrent.CompletableFuture.supplyAsync(() -> {
             try {
                 List<String> suggestions = BackupService.listBackups(server).stream()
