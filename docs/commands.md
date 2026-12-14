@@ -38,12 +38,12 @@ All mod commands use the `/jeb` root namespace.
 
 ### Inspecting Upcoming Schedules: `/jeb next`
 
-Running `/jeb next` reports the time remaining for each enabled schedule. The output is sorted by the next scheduled run; it does not show wall-clock timestamps:
+Running `/jeb next` reports the time remaining for each enabled schedule, sorted by the next scheduled run. For cron-based schedules, it also displays the next scheduled wall-clock time and timezone:
 
 ```text
 Next partial backup in 24m 0s.
-Next differential backup in 1h 45m 0s.
-Next full backup in 6h 12m 0s.
+Next differential backup in 1h 45m 0s (2026-12-15 03:00 EST).
+Next full backup in 6h 12m 0s (2026-12-20 03:00 EST).
 ```
 
 ---

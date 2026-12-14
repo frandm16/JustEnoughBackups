@@ -30,15 +30,21 @@ This example shows the main server settings. The generated file also includes `r
   "automaticSchedule": {
     "full": {
       "enabled": true,
-      "intervalMinutes": 240
+      "intervalMinutes": 240,
+      "cron": "",
+      "timezone": ""
     },
     "differential": {
       "enabled": false,
-      "intervalMinutes": 120
+      "intervalMinutes": 120,
+      "cron": "",
+      "timezone": ""
     },
     "partial": {
       "enabled": false,
-      "intervalMinutes": 60
+      "intervalMinutes": 60,
+      "cron": "",
+      "timezone": ""
     }
   },
   "automaticBackupWarningEnabled": true,

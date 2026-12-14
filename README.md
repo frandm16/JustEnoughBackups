@@ -20,7 +20,7 @@ It supports:
 
 - full, partial, and differential backups
 - manual backups through commands and UI
-- automatic scheduled backups
+- automatic scheduled backups (interval or cron + timezone)
 - configurable public backup/restore announcements
 - retention by backup count
 - retention by total backup size per world
@@ -68,7 +68,7 @@ Dependencies between backups are tracked. Retention and delete operations respec
 
 Automatic backups are driven by per-type schedulers (`FULL`, `DIFFERENTIAL`, `PARTIAL`) and can be configured to:
 
-- run independently based on configured intervals for each backup type
+- run independently based on configured intervals or optional 5-field `cron` expressions (with IANA `timezone` support) for each backup type
 - send optional public warning before an automatic backup starts
 - pause when no players have been online since the last backup
 - run on server start
@@ -169,7 +169,7 @@ Notes:
 - `<name>` is optional and becomes the real `.zip` file name after sanitization.
 - `<backup>` is the visible backup name, with or without the `.zip` suffix. Tab completion suggests the visible name.
 - restore is prepared asynchronously and then the server shuts down so the restore can be applied safely on the next startup.
-- `/jeb next` displays the remaining time (or ready status) for all enabled automatic schedules, sorted by proximity.
+- `/jeb next` displays the remaining time (or ready status) for all enabled automatic schedules, sorted by proximity, plus the next scheduled wall-clock time and timezone for cron schedules.
 - command access follows the configured permission level.
 
 ## Default keybindings
@@ -196,9 +196,9 @@ Main config areas:
 - `backupOnServerStart`
 - `backupOnServerStop`
 - `automaticSchedule`
-  - `full` (`enabled`, `intervalMinutes`)
-  - `differential` (`enabled`, `intervalMinutes`)
-  - `partial` (`enabled`, `intervalMinutes`)
+  - `full` (`enabled`, `intervalMinutes`, `cron`, `timezone`)
+  - `differential` (`enabled`, `intervalMinutes`, `cron`, `timezone`)
+  - `partial` (`enabled`, `intervalMinutes`, `cron`, `timezone`)
 - `automaticBackupWarningEnabled`
 - `automaticBackupWarningMinutes`
 - `commandPermissionLevel`

@@ -38,7 +38,7 @@ For a Partial backup, the estimate uses the changed files, not the entire world.
 JEB moves scanning, hashing, compression, and extraction to worker threads, but backups still use disk I/O and CPU resources. If you notice an impact, lower `threadCount`, reduce backup frequency, or use a faster backup drive.
 
 ### Why is an automatic backup not running?
-Check that the matching `automaticSchedule.<type>.enabled` value is `true` and that its interval is configured as expected. Scheduled backups are paused until a player has been online since the previous backup when `pauseAutomaticBackupsWithoutPlayers` is enabled. After editing the server configuration, run `/jeb config reload`; `/jeb next` shows the time remaining for each enabled schedule or reports that schedules are disabled.
+Check that the matching `automaticSchedule.<type>.enabled` value is `true` and that its interval (or optional `cron` expression and IANA `timezone`) is valid—invalid cron expressions or timezones are logged as errors and ignored until fixed, and missed cron runs are skipped rather than catching up later. Scheduled backups are paused until a player has been online since the previous backup when `pauseAutomaticBackupsWithoutPlayers` is enabled. After editing the server configuration, run `/jeb config reload`; `/jeb next` shows the time remaining (and next scheduled wall-clock time for cron schedules) for each enabled schedule or reports that schedules are disabled.
 
 ### Why did a Partial or Differential request create a Full backup?
 Partial and Differential backups need a usable Full base. If none exists, or no compatible base is available, JEB creates a Full backup instead so the backup can be restored later.

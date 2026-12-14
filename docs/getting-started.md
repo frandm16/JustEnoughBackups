@@ -16,9 +16,9 @@
 
 | Component | Minimum Version | Note |
 | :--- | :--- | :--- |
-| **Minecraft** | Minecraft 26.3 or later | The current build targets Minecraft 26.3. Check [Modrinth](https://modrinth.com/mod/justenoughbackups-jeb) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/just-enough-backups) for compatible builds. |
+| **Minecraft** | Minecraft 26.4 or later | The current build targets Minecraft 26.4. Check [Modrinth](https://modrinth.com/mod/justenoughbackups-jeb) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/just-enough-backups) for compatible builds. |
 | **Java** | Java 25 or later | Required by the current build. |
-| **Fabric Loader** | `>= 0.19.5` | Required by the current build. |
+| **Fabric Loader** | `>= 0.20.1` | Required by the current build. |
 | **Fabric API** | Required | Matching your Minecraft version |
 | **Mod Menu** | Optional | Recommended on client for graphical settings access |
 
