@@ -15,7 +15,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 
@@ -213,7 +213,7 @@ public final class BackupCommand {
     ) {
         long now = System.nanoTime();
         if (now - cachedSuggestionsAtNanos < 5_000_000_000L && !cachedSuggestions.isEmpty()) {
-            return SharedSuggestionProvider.suggest(cachedSuggestions, builder);
+            return SuggestionContext.suggest(cachedSuggestions, builder);
         }
         net.minecraft.server.MinecraftServer server = source.getServer();
         return java.util.concurrent.CompletableFuture.supplyAsync(() -> {
@@ -224,7 +224,7 @@ public final class BackupCommand {
                         .toList();
                 cachedSuggestions = suggestions;
                 cachedSuggestionsAtNanos = System.nanoTime();
-                return SharedSuggestionProvider.suggest(suggestions, builder).join();
+                return SuggestionContext.suggest(suggestions, builder).join();
             } catch (IOException exception) {
                 WorldBackupMod.LOGGER.warn("Failed to suggest backups for restore command.", exception);
                 return builder.build();

@@ -39,14 +39,14 @@ public final class PopupPreviewScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         drawVerticalGuide(graphics, width / 3, LINE_COLOR);
         drawVerticalGuide(graphics, 2 * width / 3, LINE_COLOR);
         drawHorizontalGuide(graphics, height / 3, LINE_COLOR);
         drawHorizontalGuide(graphics, 2 * height / 3, LINE_COLOR);
 
         BackupPopupRenderer.render(graphics, font, popup, previewPayload, popup.x, popup.y);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

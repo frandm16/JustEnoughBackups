@@ -2,10 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
-## 1.2.0.12+26.3 - 26/11/2026
+## 1.2.1.0+26.4 - 14/12/2026
 
 ### Added
 
+- Updated support for Minecraft 26.4.
 - Added optional 5-field `cron` expressions and IANA `timezone` support per backup type in `automaticSchedule` (with config load/reload validation, DST handling, skipped missed runs, config UI fields, and wall-clock display in `/jeb next`).
 
 ### Fixed

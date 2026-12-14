@@ -3,7 +3,6 @@ package com.frandm.justenoughbackups.client.ui.popup;
 import com.frandm.justenoughbackups.backup.progress.BackupProgressPayload;
 import com.frandm.justenoughbackups.backup.progress.BackupProgressState;
 import com.frandm.justenoughbackups.config.BackupConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -43,7 +42,7 @@ public final class BackupProgressHud {
         current = new HudEntry(payload, System.nanoTime());
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         HudEntry entry = current;
         BackupConfig.Popup popup = BackupConfig.get().popup;
         if (entry == null || !popup.enabled) {

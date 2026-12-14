@@ -274,7 +274,9 @@ public final class BackupManagementScreen extends Screen implements BackupUiResp
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         graphics.fill(0, 0, width, height, ScreenChrome.BG_COLOR);
 
         renderTopHeader(graphics, mouseX, mouseY);
@@ -288,7 +290,7 @@ public final class BackupManagementScreen extends Screen implements BackupUiResp
             renderModal(graphics, mouseX, mouseY);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private void renderTopHeader(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
